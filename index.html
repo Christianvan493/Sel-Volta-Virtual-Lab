@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Volta Lab: Rakit Sel Volta</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#f4f6ff;--bg2:#e3e9ff;--card:rgba(255,255,255,.8);--bd:#cfd7f3;--tx:#161b33;--mu:#59628a;--an:#e4481f;--ka:#0a7fc2;--el:#d99a00;--ok:#13804a;--no:#b4460a;--glass:#fff;--shadow:0 8px 30px rgba(60,80,160,.15)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0a0e22;--bg2:#161c40;--card:rgba(28,34,72,.72);--bd:#2f3970;--tx:#eef1ff;--mu:#9aa5d6;--an:#ff7a59;--ka:#38bdf8;--el:#fde047;--ok:#4ade80;--no:#fbbf24;--glass:#0e1330;--shadow:0 8px 30px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg1:#0a0e22;--bg2:#161c40;--card:rgba(28,34,72,.72);--bd:#2f3970;--tx:#eef1ff;--mu:#9aa5d6;--an:#ff7a59;--ka:#38bdf8;--el:#fde047;--ok:#4ade80;--no:#fbbf24;--glass:#0e1330;--shadow:0 8px 30px rgba(0,0,0,.45)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:radial-gradient(900px 500px at 80% -10%,var(--bg2),transparent),var(--bg1);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px max(14px,env(safe-area-inset-left,0px)) 40px}
+.w{max-width:760px;margin:auto;display:grid;gap:12px}
+h1{margin:0;font-size:clamp(26px,7vw,40px);line-height:1.05;letter-spacing:-.02em;background:linear-gradient(90deg,var(--an),var(--el),var(--ka));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:4px 0 0;color:var(--mu)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.score{display:flex;gap:6px;flex-shrink:0}
+.pill{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:5px 11px;font-weight:700;font-size:13px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.card h2{margin:0 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.prog{display:flex;gap:6px}.prog i{flex:1;height:6px;border-radius:9px;background:var(--bd);transition:.3s}.prog i.on{background:linear-gradient(90deg,var(--an),var(--ka));box-shadow:0 0 10px var(--ka)}
+.side{margin-bottom:10px}.side b{font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+.tile{border:2px solid var(--bd);background:var(--glass);color:var(--tx);border-radius:12px;padding:8px 0 6px;font:inherit;cursor:pointer;display:grid;justify-items:center;transition:.15s}
+.tile strong{font-size:20px}.tile small{font-size:11px;color:var(--mu)}
+.tile[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent);transform:translateY(-2px)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;min-width:130px;font:inherit;font-weight:700;padding:11px 12px;border-radius:12px;border:2px solid var(--bd);background:var(--glass);color:var(--tx);cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.97)}.btn.on{background:var(--ka);border-color:var(--ka);color:#fff;box-shadow:0 0 16px color-mix(in srgb,var(--ka) 55%,transparent)}
+.btn.go{background:linear-gradient(90deg,var(--an),var(--ka));border:0;color:#fff}
+svg{width:100%;height:auto;display:block}
+.bench{background:linear-gradient(180deg,var(--glass),transparent);border-radius:14px}
+svg text{font-family:inherit;fill:var(--tx)}
+.hint{text-align:center;color:var(--mu);font-size:13px;min-height:0;margin:6px 0 0}
+.fb{border-radius:12px;padding:10px 12px;margin-top:8px;font-weight:600}
+.fb.g{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.fb.b{background:color-mix(in srgb,var(--no) 18%,transparent);color:var(--no)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.res{grid-template-columns:1fr}}
+.rc{border-radius:14px;padding:11px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.rc h3{margin:0 0 4px;font-size:14px;color:var(--c)}
+.eq{font:600 14px ui-monospace,Menlo,monospace;overflow-x:auto;white-space:nowrap;padding:3px 0}
+.flow{margin-top:10px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}
+.flow div{flex:1;height:10px;border-radius:9px;background:linear-gradient(90deg,var(--an),var(--el),var(--ka));background-size:200% 100%;animation:sl 1.4s linear infinite}
+@keyframes sl{to{background-position:-200% 0}}
+.hit{cursor:pointer}.pulse{animation:pu 1s ease-in-out infinite}@keyframes pu{50%{opacity:.35}}
+.tips{font-size:13px;color:var(--mu);margin:0;padding-left:18px}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+@media (max-width:520px){.chain{grid-template-columns:1fr 1fr}}
+.st{--c:var(--bd)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:12px;color:var(--mu);margin-top:6px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.note{border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:14px}
+.lcd{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:8px;padding:8px 10px;border-radius:14px;background:#06140d;border:2px solid var(--bd)}
+.lcd span{color:#7fe3a8;font-size:12px;letter-spacing:.1em;font-weight:700}
+.lcd output{font:700 clamp(36px,12vw,54px)/1 ui-monospace,Menlo,monospace;color:#5dffa0;text-shadow:0 0 12px #2bd67b88}
+.lcd.off output{color:#2f6b4a;text-shadow:none}
+button.st{font-family:inherit;font-size:12px;line-height:1.35;color:var(--tx);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;min-height:56px;padding:8px;margin:0;
+border:2px solid color-mix(in srgb,var(--c) 38%,var(--bd));border-radius:12px;background:transparent;opacity:.62;
+transition:opacity .25s,border-color .25s,background-color .25s,box-shadow .25s}
+button.st b{display:block;font-size:13px}
+button.st.on{opacity:.85;border-color:color-mix(in srgb,var(--c) 70%,var(--bd))}
+button.st:hover{opacity:.95}button.st:active{filter:brightness(1.25)}
+button.st[aria-pressed=true]{opacity:1;border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 30%,transparent),0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}
+#chn{border-radius:10px}#chn.sel{border-left:4px solid var(--c);padding:8px 10px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+@media (max-width:520px){body{padding-top:10px}.w{gap:10px}.card{padding:12px;border-radius:16px}.card h2{margin-bottom:8px}.note{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.flow div,.pulse{animation:none}}
+
+.qb{display:block;width:100%;text-align:left;font:inherit;padding:9px 11px;margin-top:6px;border-radius:10px;border:2px solid var(--bd);background:var(--glass);color:var(--tx);cursor:pointer;touch-action:manipulation}
+.qb.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}.qb.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,transparent)}
+.qt{display:block;width:100%;margin-top:6px;padding:9px 11px;border-radius:10px;border:2px solid var(--bd);background:var(--glass);color:var(--tx);font:inherit;font-size:16px;resize:vertical;min-height:78px}.qt:focus{outline:none;border-color:var(--ka);box-shadow:0 0 0 3px color-mix(in srgb,var(--ka) 30%,transparent)}
+.qq{margin:0 0 14px}.qq p{margin:0}.qe{font-size:13px;margin-top:6px;color:var(--mu)}
+.pm li.dn,.pm li.dn::marker{color:var(--ok)}.pm li.dn{font-weight:600}
+.pm{margin:0;padding-left:20px;font-size:14px}.pm li{margin-bottom:6px}
+</style></head><body><div class="w">
+<div class="top"><div><h1>⚡ Volta Lab</h1><p class="sub">Pilih elektroda, rakit sel Volta, lalu amati hasilnya secara langsung.</p></div>
+</div>
+
+<div class="prog" id="pg"><i></i><i></i><i></i><i></i></div>
+
+<div class="card"><h2>🤔 Pertanyaan pemantik</h2><ol class="pm"><li>Dari mana datangnya listrik? Coba pasang semua komponen, lalu amati apa yang berubah pada tiap elektroda.</li><li>Bagaimana cara menentukan logam mana yang menjadi anode dan mana yang menjadi katode? Coba ganti-ganti pasangan logam, lalu bandingkan nilai E°-nya.</li><li>Ke mana elektron bergerak, dan apa yang bergerak di jembatan garam? Coba lepas jembatan garam dan amati.</li></ol></div>
+
+<div class="card"><h2>🧪 Prosedur kerja</h2><ol class="pm" id="pr"><li data-k="0">Pilih dua logam <b>berbeda</b> pada setengah sel kiri dan kanan. Catat nilai E° keduanya.</li><li data-k="1">Celupkan kedua batang elektroda ke larutannya (tombol elektroda, atau ketuk batang pada gambar).</li><li data-k="2">Pasang jembatan garam. Amati voltmeter: masih 0,00 V karena saklar belum dinyalakan.</li><li data-k="3">Nyalakan saklar. Amati voltmeter, arah elektron di kabel, perubahan tiap elektroda, dan gerak ion di jembatan garam.</li><li>Lepas jembatan garam, saklar, atau salah satu batang secara bergantian. Catat apa yang terjadi pada voltmeter dan aliran elektron.</li><li>Ganti pasangan logam (semua komponen akan terlepas), lalu ulangi langkah 2–5. Bandingkan E°sel tiap pasangan.</li><li>Kerjakan soal uraian pada bagian <b>Uji pemahaman</b>.</li></ol></div>
+
+<div class="card"><h2>1 · Pilih elektroda</h2>
+<div class="side"><b>Setengah sel kiri</b><div class="tiles" id="tL"></div></div>
+<div class="side" style="margin:0"><b>Setengah sel kanan</b><div class="tiles" id="tR"></div></div></div>
+
+<div class="card"><h2>2 · Rakit &amp; amati</h2>
+<div class="row" style="margin-bottom:10px"><button class="btn" id="bB">🧂 Jembatan garam</button><button class="btn" id="bS">🔌 Saklar</button></div>
+<div class="row" style="margin-bottom:10px"><button class="btn" id="bEA">Elektroda kiri</button><button class="btn" id="bEB">Elektroda kanan</button></div>
+<div class="bench"><svg id="sv" viewBox="0 0 360 316" role="img" aria-label="Rangkaian sel Volta interaktif"></svg></div>
+<div class="lcd off" id="lcd" aria-live="polite"><span>E°sel</span><output id="lv">0,00</output><span>V</span></div><p class="hint" id="lh"></p>
+<div class="lg"><span><i style="background:var(--el)"></i>elektron (kabel)</span><span><i style="background:var(--an)"></i>anion (−) → anode</span><span><i style="background:var(--ka)"></i>kation (+) → katode</span></div>
+<p class="hint" id="ht"></p><div id="bn"></div>
+
+</div>
+
+<div class="card"><h2>⚗️ → ⚡ Dari energi kimia ke listrik</h2><div class="chain" id="ch"></div><p id="chn" aria-live="polite" style="margin:0;font-size:14px"></p><div class="flow" id="fw" style="display:none"><span>⚗️ Energi kimia</span><div></div><span>⚡ Energi listrik</span></div></div>
+
+<div class="card" id="qz"></div>
+<div class="card" id="rs" hidden><h2>3 · Hasil analisis</h2><div id="rb"></div></div>
+
+
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const M={Mg:{e:-2.37,z:2,c:'#a8b3c2',s:'#9ab8e8'},Zn:{e:-0.76,z:2,c:'#8d9ba8',s:'#9fc7ee'},Fe:{e:-0.44,z:2,c:'#6b6f76',s:'#9ed49a'},Cu:{e:0.34,z:2,c:'#c8743a',s:'#4f9be8'},Ag:{e:0.80,z:1,c:'#d5d9de',s:'#b8cbe6'}};
+const ion=k=>k+(M[k].z==2?'²⁺':'⁺'),fm=v=>v.toFixed(2).replace('.',','),sg=v=>(v<0?'−':'')+fm(Math.abs(v)),gcd=(a,b)=>b?gcd(b,a%b):a,sp=v=>(v<0?'−':'+')+fm(Math.abs(v));
+let S={A:'Zn',B:'Cu',b:0,s:0,ea:0,eb:0,st:null};
+function tiles(id,k){$(id).innerHTML=Object.keys(M).map(m=>`<button class="tile" style="--c:${M[m].c=='#d5d9de'?'#9aa5b8':M[m].c}" data-k="${k}" data-m="${m}" aria-pressed="${S[k]==m}"><strong>${m}</strong><small>${sg(M[m].e)}</small></button>`).join('')}
+document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){if(S[t.dataset.k]!=t.dataset.m){S[t.dataset.k]=t.dataset.m;S.lf=(S.ea||S.eb)?{A:S.ea,B:S.eb}:null;S.bl=S.b;S.b=0;S.s=0;S.ea=0;S.eb=0;S.st=null;for(const q in QA)delete QA[q]}draw()}});
+function pickStage(i){S.st=S.st===i?null:i;draw()}
+$('bB').onclick=()=>{S.b^=1;draw()};$('bEA').onclick=()=>{S.ea^=1;draw()};$('bEB').onclick=()=>{S.eb^=1;draw()};$('bS').onclick=()=>{S.s^=1;draw()};
+
+
+function hitungEsel(A,B){const ek=Math.max(M[A].e,M[B].e),ea=Math.min(M[A].e,M[B].e);return ek-ea} // E°sel = E°katode − E°anode
+function lengkap(){return S.A!=S.B&&!!S.ea&&!!S.eb&&!!S.b&&!!S.s}
+function ukurV(){const same=S.A==S.B,V=same?0:hitungEsel(S.A,S.B),flow=lengkap();return{V,same,flow,shown:flow?V:0}}
+function D(){const same=S.A==S.B,aL=M[S.A].e<M[S.B].e,a=aL?S.A:S.B,k=aL?S.B:S.A;return{same,aL,a,k,V:M[k].e-M[a].e,flow:lengkap()}}
+
+function draw(){
+const d=D(),xA=85,xB=275,ax=d.aL?xA:xB,kx=d.aL?xB:xA,rev=!d.same;
+tiles('tL','A');tiles('tR','B');
+let o=`<defs><filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="0" y="262" width="360" height="54" fill="var(--bd)" opacity=".45"/>`;
+for(const[x,k,id]of[[xA,S.A,'A'],[xB,S.B,'B']]){
+const an=d.flow&&x==ax,ka=d.flow&&x==kx,w=an?7:14,lift=(id=='A'?!S.ea:!S.eb),ey=lift?28:108,anim=lift&&S.lf&&S.lf[id]?'<animateTransform attributeName="transform" type="translate" from="0 80" to="0 0" dur=".7s" fill="freeze"/>':'';
+o+=`<rect x="${x-62}" y="170" width="124" height="92" rx="8" fill="${M[k].s}" opacity=".55"/><path d="M${x-62} 140 V252 Q${x-62} 262 ${x-52} 262 H${x+52} Q${x+62} 262 ${x+62} 252 V140" fill="none" stroke="var(--mu)" stroke-width="2.5" opacity=".8"/>
+${an?`<rect x="${x-8}" y="108" width="16" height="140" fill="none" stroke="var(--an)" stroke-width="1.5" stroke-dasharray="3 3"/>`:''}${ka?`<rect x="${x-13}" y="108" width="26" height="140" rx="3" fill="${M[k].c}" opacity=".55" stroke="var(--ka)" stroke-width="1.5" stroke-dasharray="3 3"/>`:''}<g class="hit" data-e="${id}" tabindex="0" role="button" aria-label="Elektroda ${k}: ketuk untuk ${lift?'mencelup':'melepas'}">${anim}<rect x="${x-24}" y="${ey}" width="48" height="140" fill="transparent"/><rect x="${x-w/2}" y="${ey}" width="${w}" height="140" rx="2" fill="${M[k].c}" stroke="var(--mu)" ${d.flow&&(an||ka)?'filter="url(#gl)"':''}/>${lift?`<text x="${x}" y="22" font-size="10" font-weight="700" text-anchor="middle" style="fill:var(--no)">dilepas</text>`:''}</g>
+<text x="${x}" y="282" font-size="13" font-weight="700" text-anchor="middle">${k} | ${ion(k)}</text>${S.s?`<rect x="${x-52}" y="289" width="104" height="20" rx="10" fill="var(--glass)" stroke="var(--el)" stroke-width="1.5"/><text x="${x}" y="303" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--el)">E° = ${sp(M[k].e)} V</text>`:''}${an?`<text x="${x}" y="158" font-size="10" font-weight="700" text-anchor="middle" style="fill:var(--an);paint-order:stroke;stroke:var(--glass);stroke-width:3px">▼ menipis (larut)</text>`:''}${ka?`<text x="${x}" y="158" font-size="10" font-weight="700" text-anchor="middle" style="fill:var(--ka);paint-order:stroke;stroke:var(--glass);stroke-width:3px">▲ menebal (mengendap)</text>`:''}`;
+if(d.flow&&ka)for(let i=0;i<4;i++)o+=`<circle cx="${x+(i%2?14:-14)}" cy="${150+i*22}" r="3" fill="${M[k].c}"/>`;
+if(d.flow&&an)for(let i=0;i<3;i++)o+=`<circle r="3" fill="${M[k].s}" stroke="var(--mu)" cx="${x+10}" cy="${230}"><animate attributeName="cy" values="230;175" dur="${2+i*.5}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="${2+i*.5}s" repeatCount="indefinite"/></circle>`;
+}
+if(S.b){const p='M105 205 V140 Q105 128 117 128 H243 Q255 128 255 140 V205';o+=`<path d="${p}" fill="none" stroke="#e0b030" stroke-width="15" stroke-linecap="round" opacity=".9"/><text x="180" y="121" font-size="10" text-anchor="middle" style="fill:var(--mu)">jembatan garam</text>`;
+if(d.flow){const A=p,B='M255 205 V140 Q255 128 243 128 H117 Q105 128 105 140 V205',[pa,pk]=d.aL?[B,A]:[A,B];
+for(let i=0;i<3;i++)o+=`<circle r="4.5" fill="var(--an)"><animateMotion dur="4s" begin="${i*1.3}s" repeatCount="indefinite" path="${pa}"/></circle><circle r="4.5" fill="var(--ka)"><animateMotion dur="4s" begin="${i*1.3}s" repeatCount="indefinite" path="${pk}"/></circle>`}}
+if(!S.b&&S.bl)o+=`<g opacity="0"><path d="M105 205 V140 Q105 128 117 128 H243 Q255 128 255 140 V205" fill="none" stroke="#e0b030" stroke-width="15" stroke-linecap="round"/><animateTransform attributeName="transform" type="translate" from="0 0" to="0 -80" dur=".7s" fill="freeze"/><animate attributeName="opacity" from="0.9" to="0" dur=".7s" fill="freeze"/></g>`;
+// wire + switch
+o+=`<path d="M${xA} 108 V50 H108 M128 50 H142 M218 50 H${xB} V108" fill="none" stroke="var(--mu)" stroke-width="3.5" stroke-linecap="round"/>`;
+o+=`<g class="hit" id="sw" tabindex="0" role="button" aria-label="Saklar"><circle cx="108" cy="50" r="4" fill="var(--mu)"/><circle cx="128" cy="50" r="4" fill="var(--mu)"/><line x1="108" y1="50" x2="128" y2="${S.s?50:32}" stroke="var(--el)" stroke-width="4" stroke-linecap="round"/><rect x="98" y="22" width="40" height="40" fill="transparent"/></g>`;
+if(d.flow){const pth=`M${ax} 108 V50 H${kx} V108`;for(let i=0;i<7;i++)o+=`<circle r="4.5" fill="var(--el)" filter="url(#gl)"><animateMotion dur="3.2s" begin="${-i*.46}s" repeatCount="indefinite" path="${pth}"/></circle>`;
+o+=`<text x="180" y="12" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--el)">e⁻ ${d.aL?'→→→':'←←←'}</text>`;
+for(const[x,up]of[[ax,1],[kx,0]]){const l=x==xA;o+=`<path d="M${x-6} ${up?84:70}H${x+6}L${x} ${up?70:84}Z" fill="var(--el)"/><text x="${l?x+9:x-9}" y="80" font-size="10" font-weight="700" text-anchor="${l?'start':'end'}" style="fill:var(--el)">e⁻ ${up?'keluar':'masuk'}</text>`}}
+// voltmeter
+const vm=ukurV(),ang=-60+vm.shown/3.2*120;
+o+=`<circle cx="180" cy="50" r="38" fill="var(--glass)" stroke="var(--mu)" stroke-width="3"/><path d="M152 62 A32 32 0 0 1 208 62" fill="none" stroke="var(--bd)" stroke-width="5"/><line x1="180" y1="64" x2="180" y2="32" stroke="var(--an)" stroke-width="2.5" stroke-linecap="round" transform="rotate(${ang} 180 64)" style="transition:transform .3s ease-out"/><circle cx="180" cy="64" r="3.5" fill="var(--an)"/><text x="180" y="45" font-size="9" text-anchor="middle" style="fill:var(--mu)">V</text><rect x="156" y="66" width="48" height="20" rx="4" fill="#06140d"/><text x="180" y="81" font-size="15" font-weight="700" text-anchor="middle" style="font-family:ui-monospace,monospace;fill:${vm.flow?'#5dffa0':'#2f6b4a'}">${fm(vm.shown)}</text>`;
+if(rev)for(const[x,t,c]of[[ax,'ANODE −','var(--an)'],[kx,'KATODE +','var(--ka)']])o+=`<text x="${x}" y="98" font-size="12" font-weight="800" text-anchor="middle" style="fill:${c}">${t}</text>`;
+$('sv').innerHTML=o;S.lf=null;S.bl=0;
+document.querySelectorAll('#sv [data-e]').forEach(g=>{const f=()=>{const k=g.dataset.e=='A'?'ea':'eb';S[k]=S[k]?0:1;draw()};g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}});
+$('sw').onclick=()=>{S.s^=1;draw()};$('sw').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();S.s^=1;draw()}};
+
+$('bEA').className='btn'+(S.ea?' on':'');$('bEB').className='btn'+(S.eb?' on':'');$('bEA').textContent=S.ea?`⬇️ Elektroda ${S.A}: tercelup`:`⬆️ Elektroda ${S.A}: dilepas`;$('bEB').textContent=S.eb?`⬇️ Elektroda ${S.B}: tercelup`:`⬆️ Elektroda ${S.B}: dilepas`;
+$('bB').className='btn'+(S.b?' on':'');$('bS').className='btn'+(S.s?' on':'');
+$('bB').textContent=S.b?'🧂 Jembatan: terpasang':'🧂 Jembatan garam';$('bS').textContent=S.s?'🔌 Saklar: ON':'🔌 Saklar: OFF';
+{const mis=[];if(!S.ea)mis.push(`elektroda ${S.A} (kiri) belum tercelup`);if(!S.eb)mis.push(`elektroda ${S.B} (kanan) belum tercelup`);if(!S.b)mis.push('jembatan garam belum terpasang');if(!S.s)mis.push('saklar masih OFF');
+$('ht').textContent=d.same?'Kedua elektroda sama, tidak ada beda potensial. Pilih logam berbeda.':mis.length?`Rangkaian belum lengkap: ${mis.join('; ')}. Voltmeter 0,00 V dan elektron tidak mengalir.`:'Rangkaian lengkap: elektron mengalir dari anode ke katode dan voltmeter menunjukkan E°sel.'}
+
+
+
+
+const stp=[!d.same&&!!S.ea&&!!S.eb,!!S.b,!!S.s,d.flow],scl=['var(--an)','#d99a00','#d99a00','var(--ka)'];
+const stt=[['1. Reaksi terpisah','dua setengah sel'],['2. Muatan netral','jembatan garam'],['3. Rangkaian tertutup','saklar ON'],['4. Arus listrik','e⁻ anode → katode']];
+const ch=$('ch');
+if(!ch.dataset.ready){ch.innerHTML=stt.map((t,i)=>`<button type="button" class="st" data-i="${i}" aria-pressed="false"><b>${t[0]}</b>${t[1]}</button>`).join('');
+ch.querySelectorAll('.st').forEach((bt,i)=>{let lt=0;const go=e=>{const n=Date.now();if(e.type==='click'&&n-lt<400)return;if(e.type!=='click'){lt=n;e.preventDefault()}pickStage(i)};bt.addEventListener('click',go);bt.addEventListener('touchend',go)});ch.dataset.ready='1'}
+ch.querySelectorAll('.st').forEach((bt,i)=>{bt.classList.toggle('on',!!stp[i]);bt.setAttribute('aria-pressed',String(S.st===i));bt.style.setProperty('--c',scl[i])});
+$('chn').className=S.st!=null?'sel':'';$('chn').style.setProperty('--c',S.st!=null?scl[S.st]:'transparent');
+const ex=[d.same?'Oksidasi dan reduksi berlangsung di dua setengah sel yang terpisah. Pilih dua logam berbeda agar terjadi reaksi redoks spontan.':`Oksidasi dan reduksi terjadi di gelas yang berbeda. Anode: ${d.a} → ${ion(d.a)} + ${M[d.a].z}e⁻ (oksidasi). Katode: ${ion(d.k)} + ${M[d.k].z}e⁻ → ${d.k} (reduksi).`,'Oksidasi menambah ion positif di anode, reduksi mengurangi ion positif di katode. Jembatan garam mengalirkan anion ke anode dan kation ke katode agar muatan tetap netral. Tanpa jembatan garam, arus cepat berhenti.','Saklar ON menghubungkan kedua elektroda lewat kabel dan voltmeter, sehingga elektron punya jalur dari anode ke katode. Saklar OFF: rangkaian terbuka, voltmeter 0,00 V dan elektron tidak mengalir.',d.same?'Arus listrik berasal dari aliran elektron dari anode ke katode. Pilih dua logam berbeda agar ada beda potensial.':`Elektron mengalir dari ${d.a} (anode) ke ${d.k} (katode) karena E° ${d.a} lebih kecil. Aliran elektron inilah arus listrik: energi kimia berubah menjadi energi listrik (${fm(d.V)} V).`],need=['Pilih dua logam berbeda dan celupkan kedua elektroda.','Pasang jembatan garam.','Nyalakan saklar.','Celupkan kedua elektroda, pasang jembatan garam, dan nyalakan saklar.'];
+$('chn').innerHTML=S.st!=null?`<b>${stt[S.st][0]}</b><br>${ex[S.st]}<br><small style="color:var(--mu)">${stp[S.st]?'✅ Tahap ini sudah terpenuhi.':'⏳ Belum terpenuhi: '+need[S.st]}</small>`:'';$('chn').hidden=S.st==null;
+$('fw').style.display=d.flow?'flex':'none';
+$('lv').textContent=fm(vm.shown);$('lcd').className='lcd'+(vm.flow?'':' off');
+$('lh').textContent=vm.same?'Elektroda sama: tidak ada beda potensial.':vm.flow?'E°sel = E°katode − E°anode. Voltmeter hanya menunjuk saat rangkaian lengkap.':'Rangkaian belum lengkap: voltmeter menunjukkan 0,00 V.';
+$('bn').innerHTML=!d.same?`<div class="note" style="--c:#d99a00"><b>Jembatan garam</b> menjaga muatan kedua larutan tetap netral. Tanpa jembatan garam, arus cepat berhenti.</div>`:'';
+document.querySelectorAll('#pg i').forEach((e,i)=>e.className=stp[i]?'on':'');
+$('rs').hidden=d.same;
+if(!d.same){const n=M[d.a].z,m=M[d.k].z,L=n*m/gcd(n,m),c=x=>x==1?'':x;
+$('rb').innerHTML=`<div class="note" style="--c:var(--an);margin:0 0 10px"><b>Otomatis dari E°:</b> ${sg(M[d.a].e)} V &lt; ${sg(M[d.k].e)} V, jadi ${d.a} = <b>anode</b>, ${d.k} = <b>katode</b>.</div><div class="res"><div class="rc" style="--c:var(--an)"><h3>ANODE · oksidasi · kutub −</h3><div class="eq">${d.a} → ${ion(d.a)} + ${n}e⁻</div><small>Melepas e⁻. ${d.a} larut menjadi ${ion(d.a)}, elektroda <b>menipis</b>.</small></div><div class="rc" style="--c:var(--ka)"><h3>KATODE · reduksi · kutub +</h3><div class="eq">${ion(d.k)} + ${m}e⁻ → ${d.k}</div><small>Menerima e⁻. ${ion(d.k)} mengendap menjadi ${d.k}, elektroda <b>menebal</b>.</small></div></div>
+<div class="eq" style="margin-top:8px">Reaksi: ${c(L/n)}${d.a} + ${c(L/m)}${ion(d.k)} → ${c(L/n)}${ion(d.a)} + ${c(L/m)}${d.k}</div><div class="eq">Notasi: ${d.a} | ${ion(d.a)} ‖ ${ion(d.k)} | ${d.k}</div><div class="eq">E°sel = ${sg(M[d.k].e)} − (${sg(M[d.a].e)}) = <b>${fm(d.V)} V</b></div>
+<div class="note" style="--c:var(--el)"><b>Arah elektron:</b> ${d.a} → kabel → ${d.k}, karena ${d.a} lebih mudah melepas elektron dan ${d.k} lebih kuat menariknya.<br>Elektron hanya bergerak di kabel; di larutan dan jembatan garam yang bergerak adalah <b>ion</b>. Arah arus listrik konvensional berlawanan dengan arah elektron.</div><div class="note" style="--c:var(--ok)"><b>Spontan:</b> E°sel = ${fm(d.V)} V (positif), jadi reaksi berlangsung spontan dan energi kimia berubah menjadi energi listrik. Nilai ini berlaku pada kondisi standar (1 M, 25 °C).</div>
+`}
+}
+const QA={};
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.addEventListener('click',e=>{const t=e.target.closest('.qr');if(t){const x=QA[t.dataset.q]||(QA[t.dataset.q]={t:'',r:0,m:0});if(x.t.trim().length<8){x.m=1}else{x.m=0;x.r=1}renderQ()}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('qt')){const x=QA[t.dataset.q]||(QA[t.dataset.q]={t:'',r:0,m:0});x.t=t.value}});
+function renderQ(){const d=D(),Q=[];
+if(!d.same){const a=d.a,k=d.k,ea=M[a].e,ek=M[k].e,n=M[a].z,m=M[k].z,L=n*m/gcd(n,m),c=x=>x==1?'':x,pr=a+'_'+k;
+Q.push({id:'q1'+pr,q:`Tentukan anode dan katode pada sel ${a}–${k}. Jelaskan alasanmu berdasarkan nilai E°.`,key:`Anode: <b>${a}</b>, katode: <b>${k}</b>. E° ${a} (${sg(ea)} V) lebih kecil daripada E° ${k} (${sg(ek)} V), sehingga ${a} lebih mudah teroksidasi (anode, kutub −) dan ${ion(k)} lebih mudah tereduksi (katode, kutub +).`});
+Q.push({id:'q2'+pr,q:`Tuliskan setengah reaksi oksidasi, setengah reaksi reduksi, reaksi total, dan E°sel untuk sel ${a}–${k}.`,key:`Oksidasi (anode): ${a} → ${ion(a)} + ${n}e⁻<br>Reduksi (katode): ${ion(k)} + ${m}e⁻ → ${k}<br>Total: ${c(L/n)}${a} + ${c(L/m)}${ion(k)} → ${c(L/n)}${ion(a)} + ${c(L/m)}${k}<br>E°sel = E°katode − E°anode = ${sg(ek)} − (${sg(ea)}) = <b>${fm(d.V)} V</b>`});
+Q.push({id:'q3'+pr,q:`Jelaskan arah aliran elektron dan arah gerak ion-ion di jembatan garam pada sel ${a}–${k}.`,key:`Elektron mengalir di kabel luar dari <b>${a}</b> (anode) ke <b>${k}</b> (katode). Di jembatan garam yang bergerak adalah ion, bukan elektron: anion menuju anode (${a}) dan kation menuju katode (${k}).`});
+Q.push({id:'q4'+pr,q:`Apa yang terjadi pada sel ${a}–${k} jika jembatan garam dilepas? Jelaskan dengan memperhatikan muatan larutan.`,key:`Di anode ${ion(a)} terus bertambah (larutan kelebihan muatan positif), sedangkan di katode ${ion(k)} berkurang (larutan kekurangan muatan positif). Tanpa jembatan garam, ion tidak dapat menetralkan muatan itu, sehingga arus cepat berhenti.`});
+Q.push({id:'q5'+pr,q:`Jelaskan bagaimana energi kimia berubah menjadi energi listrik pada sel ${a}–${k}.`,key:`Reaksi redoks antara ${a} dan ${ion(k)} berlangsung spontan (E°sel = ${fm(d.V)} V, positif) dan melepaskan energi kimia. Elektron hasil oksidasi ${a} dipaksa mengalir lewat kabel menuju ${k}; aliran elektron inilah arus listrik, sehingga energi kimia berubah menjadi energi listrik.`})}
+else{Q.push({id:'g1',q:'Jelaskan bagaimana energi kimia berubah menjadi energi listrik pada sel Volta.',key:'Reaksi redoks spontan (E°sel positif) melepaskan energi kimia. Elektron hasil oksidasi di anode mengalir lewat kabel ke katode; aliran elektron itu adalah arus listrik.'});
+Q.push({id:'g2',q:'Apa fungsi jembatan garam pada sel Volta? Apa akibatnya jika jembatan garam dilepas?',key:'Jembatan garam menjaga kenetralan muatan kedua larutan lewat perpindahan ion (anion ke anode, kation ke katode). Tanpa jembatan garam, muatan menumpuk dan arus cepat berhenti.'})}
+let na=0,nr=0,h='';Q.forEach((x,i)=>{const v=QA[x.id]||{t:'',r:0,m:0};if(v.t.trim().length>=8)na++;if(v.r)nr++;
+h+=`<div class="qq"><p><b>${i+1}.</b> ${x.q}</p><textarea class="qt" data-q="${x.id}" rows="3" placeholder="Tulis jawabanmu di sini...">${esc(v.t)}</textarea>`+(v.r?`<div class="qe"><b>Pembahasan:</b><br>${x.key}<br><i>Bandingkan dengan jawabanmu, lalu lengkapi bagian yang belum ada.</i></div>`:`<button type="button" class="qb qr" data-q="${x.id}">Lihat pembahasan</button>`+(v.m?'<div class="qe">Tulis jawabanmu dulu (minimal satu kalimat), baru pembahasan dapat dibuka.</div>':''))+'</div>'});
+$('qz').innerHTML='<h2>✍️ Uji pemahaman (uraian)</h2>'+(d.same?'<div class="note" style="--c:var(--el)">Pilih dua logam berbeda untuk membuka soal tentang pasangan pilihanmu.</div>':'')+h+`<div class="note" style="--c:var(--ka)"><b>Dijawab: ${na} / ${Q.length}</b> · Dibahas: ${nr} / ${Q.length}</div>`}
+const _d=draw;draw=function(){_d();renderQ();{const d=D(),f=[!d.same,!d.same&&!!S.ea&&!!S.eb,!!S.b,d.flow];document.querySelectorAll('#pr li[data-k]').forEach(li=>li.className=f[+li.dataset.k]?'dn':'')}};
+function resetAll(){S={A:'Zn',B:'Cu',b:0,s:0,ea:0,eb:0,st:null};for(const q in QA)delete QA[q];draw();try{window.scrollTo(0,0)}catch(e){}}
+try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+window.addEventListener('pageshow',e=>{if(e.persisted)resetAll()});
+resetAll();
+</script></body></html>
